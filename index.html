@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pellucan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="marks" aria-hidden="true">
+    <span class="mark mark-tl"></span>
+    <span class="mark mark-tr"></span>
+    <span class="mark mark-bl"></span>
+    <span class="mark mark-br"></span>
+  </div>
+
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22 12 L8 3.2 L11.2 12 L8 20.8 Z M4.5 12 H11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/>
+        </svg>
+        <div>
+          <p class="kicker">Vector arcade</p>
+          <h1>Pellucan</h1>
+        </div>
+      </div>
+
+      <dl class="hud" id="hud">
+        <div>
+          <dt>Score</dt>
+          <dd id="hud-score">000000</dd>
+        </div>
+        <div>
+          <dt>High</dt>
+          <dd id="hud-high">000000</dd>
+        </div>
+        <div>
+          <dt>Wave</dt>
+          <dd id="hud-wave">00</dd>
+        </div>
+        <div>
+          <dt>Lives</dt>
+          <dd id="hud-lives" class="lives" aria-label="Lives"></dd>
+        </div>
+        <div class="hud-shield">
+          <dt>Shield</dt>
+          <dd>
+            <span id="hud-shield-val">100</span>
+            <span class="meter" aria-hidden="true"><span id="hud-shield-bar"></span></span>
+          </dd>
+        </div>
+        <div>
+          <dt>Chain</dt>
+          <dd id="hud-chain">x1</dd>
+        </div>
+      </dl>
+
+      <div class="top-actions">
+        <button type="button" id="btn-mute" aria-pressed="false">Mute</button>
+        <button type="button" id="btn-pause">Pause</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="view" width="1280" height="800" tabindex="0" aria-label="Pellucan playfield"></canvas>
+
+      <section class="overlay" id="overlay-title" aria-labelledby="title-heading">
+        <p class="kicker">Hold the drift</p>
+        <h2 id="title-heading" class="sr-only">Pellucan</h2>
+        <p class="prompt" id="title-prompt">Press Enter</p>
+        <ol class="scores" id="title-scores"></ol>
+        <p class="hint">A/D rotate · W thrust · Space fire · C shield · Shift jump · P pause · M mute</p>
+        <button type="button" class="primary" id="btn-start">Start</button>
+      </section>
+
+      <section class="overlay overlay-dim" id="overlay-pause" hidden>
+        <p class="kicker">Paused</p>
+        <p class="prompt">Press P to resume</p>
+        <button type="button" class="primary" id="btn-resume">Resume</button>
+      </section>
+
+      <section class="overlay overlay-dim" id="overlay-over" hidden>
+        <p class="kicker">Run over</p>
+        <p class="final-score" id="final-score">000000</p>
+        <p class="prompt" id="over-prompt">Press Enter</p>
+        <button type="button" class="primary" id="btn-again">Play again</button>
+      </section>
+
+      <section class="overlay overlay-dim" id="overlay-initials" hidden>
+        <p class="kicker">High score</p>
+        <p class="final-score" id="initials-score">000000</p>
+        <div class="initials" id="initials-row" role="group" aria-label="Initials">
+          <button type="button" class="initial" data-i="0">A</button>
+          <button type="button" class="initial" data-i="1">A</button>
+          <button type="button" class="initial" data-i="2">A</button>
+        </div>
+        <p class="hint">Type letters, arrows to change, Enter to save</p>
+        <button type="button" class="primary" id="btn-save-score">Save</button>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Clear the shards. Catch crystals. Spend shield only when a hit is coming.</p>
+      <p class="foot-keys">Gamepad: stick rotate, RT thrust, A fire, B shield, Y jump</p>
+    </footer>
+  </div>
+
+  <pre id="selftest" hidden></pre>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
